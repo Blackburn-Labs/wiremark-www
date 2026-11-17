@@ -18,6 +18,14 @@ const { title, description } = Astro.props;
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
+		<!-- Google tag (Google Ads, via GTM container GTM-WTW39DPJ). is:inline keeps
+		     Astro from bundling these into modules, which would hide gtag() from window. -->
+		<script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-WTW39DPJ"></script>
+		<script is:inline>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag('js', new Date());
+		</script>
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
